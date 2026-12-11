@@ -1,8 +1,8 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
 
 /* Uni Pilot — single source of truth for the shared Study Hub navigation.
    The Study Hub page itself is excluded by site-navigation.js. */
-html.site-nav-fix,html.site-nav-fix body{min-height:100%;font-family:'DM Sans',Arial,sans-serif!important}
+html.site-nav-fix,html.site-nav-fix body,html.site-nav-fix body *{font-family:'Manrope',Arial,sans-serif!important}\nhtml.site-nav-fix,html.site-nav-fix body{min-height:100%}
 html.site-nav-fix body{margin:0!important;padding-left:250px!important;box-sizing:border-box!important;transition:none!important}
 html.site-nav-fix body,html.site-nav-fix body *{box-sizing:border-box}
 html.site-nav-fix .up-study-header{display:contents!important}
@@ -21,14 +21,14 @@ html.site-nav-fix .up-study-drawer{
 html.site-nav-fix .up-study-drawer-brand{display:flex!important;align-items:center!important;gap:11px!important;padding:0 9px 35px!important;margin:0!important;color:#17221c!important;text-decoration:none!important}
 html.site-nav-fix .up-study-brand-mark{width:40px!important;height:40px!important;flex:0 0 40px!important;display:grid!important;place-items:center!important;border-radius:13px!important;background:#0b5d3b!important;color:#fff!important;font-size:22px!important}
 html.site-nav-fix .up-study-drawer-brand strong,html.site-nav-fix .up-study-drawer-brand small{display:block!important;letter-spacing:1.3px!important}
-html.site-nav-fix .up-study-drawer-brand strong{font:800 13px 'DM Sans',sans-serif!important;color:#17221c!important}
+html.site-nav-fix .up-study-drawer-brand strong{font:800 13px 'Manrope',sans-serif!important;color:#17221c!important}
 html.site-nav-fix .up-study-drawer-brand small{margin-top:3px!important;color:#0b5d3b!important;font-size:9px!important;font-weight:700!important}
-html.site-nav-fix .up-study-side-label{margin:0!important;padding:0 12px 10px!important;color:#9aa69f!important;font:700 9px 'DM Sans',sans-serif!important;letter-spacing:1.7px!important}
+html.site-nav-fix .up-study-side-label{margin:0!important;padding:0 12px 10px!important;color:#9aa69f!important;font:700 9px 'Manrope',sans-serif!important;letter-spacing:1.7px!important}
 html.site-nav-fix .up-study-side-nav{display:flex!important;flex-direction:column!important;gap:2px!important}
 html.site-nav-fix .up-study-nav-link,html.site-nav-fix .up-study-theme-link{
  display:flex!important;align-items:center!important;gap:10px!important;width:100%!important;min-height:0!important;
  margin:0!important;padding:12px!important;border:0!important;border-radius:9px!important;background:transparent!important;
- color:#65736b!important;text-decoration:none!important;text-align:left!important;font:600 13px 'DM Sans',sans-serif!important;
+ color:#65736b!important;text-decoration:none!important;text-align:left!important;font:600 13px 'Manrope',sans-serif!important;
  cursor:pointer!important;transition:background .18s ease,color .18s ease!important
 }
 html.site-nav-fix .up-study-nav-link span,html.site-nav-fix .up-study-theme-link>span:first-child{width:18px!important;flex:0 0 18px!important;text-align:center!important}
@@ -49,14 +49,14 @@ html.site-nav-fix .up-study-navbar{
  -webkit-backdrop-filter:blur(18px)!important;backdrop-filter:blur(18px)!important;border:0!important;
  border-bottom:1px solid #e6ece8!important;box-shadow:none!important
 }
-html.site-nav-fix .up-study-menu-btn{display:none!important;align-items:center!important;justify-content:center!important;width:38px!important;height:38px!important;flex:0 0 38px!important;padding:0!important;border:0!important;border-radius:10px!important;background:transparent!important;color:#0b5d3b!important;font:400 25px 'DM Sans',sans-serif!important;cursor:pointer!important}
+html.site-nav-fix .up-study-menu-btn{display:none!important;align-items:center!important;justify-content:center!important;width:38px!important;height:38px!important;flex:0 0 38px!important;padding:0!important;border:0!important;border-radius:10px!important;background:transparent!important;color:#0b5d3b!important;font:400 25px 'Manrope',sans-serif!important;cursor:pointer!important}
 html.site-nav-fix .up-study-crumb{display:flex!important;align-items:center!important;gap:8px!important;flex:1 1 auto!important;min-width:0!important;margin:0!important;color:#89958e!important;font-size:12px!important;white-space:nowrap!important}
 html.site-nav-fix .up-study-crumb a{color:#89958e!important;text-decoration:none!important}
 html.site-nav-fix .up-study-crumb span{color:#c0c9c3!important}
 html.site-nav-fix .up-study-crumb strong{color:#17221c!important;font-weight:800!important}
 html.site-nav-fix .up-study-campus{display:inline-flex!important;align-items:center!important;flex:0 0 auto!important;margin-left:auto!important;padding:9px 12px!important;border:0!important;border-radius:25px!important;background:#eaf6ef!important;color:#0b5d3b!important;font-size:9px!important;font-weight:700!important;letter-spacing:1px!important;white-space:nowrap!important}
 html.site-nav-fix .up-study-account{position:relative!important;display:flex!important;align-items:center!important;flex:0 0 auto!important;margin:0!important}
-html.site-nav-fix .up-study-avatar{display:grid!important;place-items:center!important;width:38px!important;height:38px!important;flex:0 0 38px!important;margin:0!important;padding:0!important;border:0!important;border-radius:50%!important;background:#063b26!important;color:#fff!important;font:800 15px 'DM Sans',sans-serif!important;text-decoration:none!important;cursor:pointer!important}
+html.site-nav-fix .up-study-avatar{display:grid!important;place-items:center!important;width:38px!important;height:38px!important;flex:0 0 38px!important;margin:0!important;padding:0!important;border:0!important;border-radius:50%!important;background:#063b26!important;color:#fff!important;font:800 15px 'Manrope',sans-serif!important;text-decoration:none!important;cursor:pointer!important}
 html.site-nav-fix .up-study-profile-pop{position:absolute!important;top:calc(100% + 12px)!important;right:0!important;left:auto!important;width:min(290px,calc(100vw - 28px))!important;min-width:0!important;margin:0!important;padding:38px 12px 12px!important;border:1px solid rgba(11,93,59,.10)!important;border-radius:20px!important;background:rgba(255,255,255,.97)!important;box-shadow:0 24px 60px rgba(6,59,38,.18)!important;z-index:1500!important}
 html.site-nav-fix .up-study-profile-pop:not(.active){display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}
 html.site-nav-fix .up-study-profile-pop.active{display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
@@ -64,7 +64,7 @@ html.site-nav-fix .up-study-profile-head{padding:12px 10px 14px!important;text-a
 html.site-nav-fix .up-study-profile-avatar{display:grid!important;place-items:center!important;width:54px!important;height:54px!important;margin:0 auto 10px!important;border-radius:50%!important;background:#0b5d3b!important;color:#fff!important;font-size:18px!important;font-weight:800!important}
 html.site-nav-fix .up-study-profile-name{color:#17221c!important;font-size:15px!important;font-weight:800!important;text-align:center!important;overflow-wrap:anywhere!important}
 html.site-nav-fix .up-study-profile-email{margin-top:4px!important;color:#7b8981!important;font-size:12px!important;text-align:center!important;overflow-wrap:anywhere!important}
-html.site-nav-fix .up-study-edit-profile,html.site-nav-fix .up-study-signout{display:flex!important;align-items:center!important;justify-content:space-between!important;width:100%!important;padding:12px 13px!important;border:1px solid rgba(11,93,59,.07)!important;border-radius:12px!important;background:rgba(11,93,59,.045)!important;color:#526058!important;text-align:left!important;font:700 13px 'DM Sans',sans-serif!important;cursor:pointer!important}
+html.site-nav-fix .up-study-edit-profile,html.site-nav-fix .up-study-signout{display:flex!important;align-items:center!important;justify-content:space-between!important;width:100%!important;padding:12px 13px!important;border:1px solid rgba(11,93,59,.07)!important;border-radius:12px!important;background:rgba(11,93,59,.045)!important;color:#526058!important;text-align:left!important;font:700 13px 'Manrope',sans-serif!important;cursor:pointer!important}
 html.site-nav-fix .up-study-profile-close{position:absolute!important;top:7px!important;right:8px!important;width:30px!important;height:30px!important;border:0!important;border-radius:50%!important;background:rgba(11,93,59,.08)!important;color:#17221c!important;font-size:21px!important;line-height:1!important;cursor:pointer!important}
 
 /* Mobile: the same sidebar becomes a left slide-out drawer */
