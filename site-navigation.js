@@ -4,6 +4,7 @@
   function init(){
     // The full AI page is embedded in the mini-chat iframe; do not inject a second nav or floating launcher there.
     if(new URLSearchParams(location.search).get("mini")==="1" || location.pathname.split("/").pop()==="study-hub.html") return;
+    if(!document.querySelector("link[data-site-navigation-style]")){const navStyle=document.createElement("link");navStyle.rel="stylesheet";navStyle.href="site-navigation.css";navStyle.dataset.siteNavigationStyle="";document.head.appendChild(navStyle);}
     document.documentElement.classList.add("site-nav-fix");
     const isHomePage=(location.pathname.split("/").pop()||"index.html")==="index.html";
     const preservedAccount=isHomePage?document.querySelector(".account-wrapper"):null;
