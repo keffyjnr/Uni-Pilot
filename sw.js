@@ -1,5 +1,5 @@
-const CACHE_NAME = "uni-pilot-shell-v3";
-const SHELL = ["/Uni-Pilot/", "/Uni-Pilot/index.html", "/Uni-Pilot/style.css", "/Uni-Pilot/site-navigation.css", "/Uni-Pilot/site-navigation.js", "/Uni-Pilot/manifest.webmanifest", "/Uni-Pilot/images/unipilot-logo-primary.png"];
+const CACHE_NAME = "uni-pilot-shell-v4";
+const SHELL = ["/Uni-Pilot/", "/Uni-Pilot/index.html", "/Uni-Pilot/style.css", "/Uni-Pilot/site-navigation.css", "/Uni-Pilot/site-navigation.js", "/Uni-Pilot/manifest.webmanifest", "/Uni-Pilot/images/unipilot-logo-primary.png?v=2"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting()));
 });
