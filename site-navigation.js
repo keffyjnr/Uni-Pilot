@@ -2,10 +2,18 @@
 (function(){
   const links=[["Home","index.html"],["Resources","resources.html"],["Student Guide","guide.html"],["Updates","updates.html"],["Opportunities","opportunities.html"],["Student Tools","tools.html"],["About","about.html"]];
   function init(){
+    // Load shared footer styling on every page that includes this script.
+    if(!document.querySelector("link[data-site-navigation-style]")){const navStyle=document.createElement("link");navStyle.rel="stylesheet";navStyle.href="/Uni-Pilot/site-navigation.css";navStyle.dataset.siteNavigationStyle="";document.head.appendChild(navStyle);}
+    // Keep the approved homepage footer design consistent across the entire site.
+    if(new URLSearchParams(location.search).get("mini")!=="1"){
+      document.querySelectorAll("footer").forEach(node=>node.remove());
+      const footer=document.createElement("footer");
+      footer.className="footer up-preview-footer";
+      footer.innerHTML='<div class="up-preview-footer-inner"><a href="/Uni-Pilot/index.html" class="up-preview-footer-brand" aria-label="Uni Pilot home"><img src="/Uni-Pilot/images/unipilot-logo-primary.png?v=3" alt="" width="42" height="42"><span>Uni Pilot</span></a><nav class="up-preview-footer-links" aria-label="Footer navigation"><a href="/Uni-Pilot/about.html">About</a><a href="/Uni-Pilot/privacy.html">Privacy Policy</a><a href="/Uni-Pilot/terms.html">Terms of Use</a><a href="/Uni-Pilot/contact.html">Contact</a></nav></div><div class="up-preview-footer-bottom"><p>© 2026 Uni Pilot. All rights reserved.</p></div>';
+      document.body.appendChild(footer);
+    }
     // The full AI page is embedded in the mini-chat iframe; do not inject a second nav or floating launcher there.
-    if(new URLSearchParams(location.search).get("mini")==="1" || location.pathname.split("/").pop()==="study-hub.html") return;
-    if(!document.querySelector("link[data-site-navigation-style]")){const navStyle=document.createElement("link");navStyle.rel="stylesheet";navStyle.href="site-navigation.css";navStyle.dataset.siteNavigationStyle="";document.head.appendChild(navStyle);}
-    document.documentElement.classList.add("site-nav-fix");
+    if(new URLSearchParams(location.search).get("mini")==="1" || location.pathname.split("/").pop()==="study-hub.html") return;    document.documentElement.classList.add("site-nav-fix");
     if(!document.querySelector('link[data-unipilot-favicon]')){const icon=document.createElement("link");icon.rel="icon";icon.type="image/png";icon.href="images/unipilot-logo-primary.png?v=3";icon.dataset.unipilotFavicon="";document.head.appendChild(icon);}
     const isHomePage=(location.pathname.split("/").pop()||"index.html")==="index.html";
     const preservedAccount=isHomePage?document.querySelector(".account-wrapper"):null;
