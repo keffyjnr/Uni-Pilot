@@ -19,7 +19,7 @@ html.site-nav-fix .up-study-drawer{
  transition:transform .28s ease,opacity .22s ease,visibility .22s ease!important;
 }
 html.site-nav-fix .up-study-drawer-brand{display:flex!important;align-items:center!important;gap:11px!important;padding:0 9px 35px!important;margin:0!important;color:#17221c!important;text-decoration:none!important}
-html.site-nav-fix .up-study-brand-mark{width:40px!important;height:40px!important;flex:0 0 40px!important;display:grid!important;place-items:center!important;border-radius:13px!important;background:#0b5d3b!important;color:#fff!important;font-size:22px!important}
+html.site-nav-fix .up-study-brand-mark{width:40px!important;height:40px!important;flex:0 0 40px!important;display:block!important;object-fit:cover!important;border-radius:12px!important;background:transparent!important}
 html.site-nav-fix .up-study-drawer-brand strong,html.site-nav-fix .up-study-drawer-brand small{display:block!important;letter-spacing:1.3px!important}
 html.site-nav-fix .up-study-drawer-brand strong{font:800 13px 'Manrope',sans-serif!important;color:#17221c!important}
 html.site-nav-fix .up-study-drawer-brand small{margin-top:3px!important;color:#0b5d3b!important;font-size:9px!important;font-weight:700!important}
