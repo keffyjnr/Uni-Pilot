@@ -1,4 +1,4 @@
-const CACHE_NAME = "uni-pilot-shell-v1";
+const CACHE_NAME = "uni-pilot-shell-v2";
 const SHELL = ["/Uni-Pilot/", "/Uni-Pilot/index.html", "/Uni-Pilot/style.css", "/Uni-Pilot/site-navigation.css", "/Uni-Pilot/site-navigation.js", "/Uni-Pilot/manifest.webmanifest", "/Uni-Pilot/images/uni-pilot-app-icon.svg"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting()));
