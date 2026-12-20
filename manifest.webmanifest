@@ -11,16 +11,16 @@
   "theme_color": "#0b5d3b",
   "icons": [
     {
-      "src": "/Uni-Pilot/images/unipilot-logo-primary.png",
+      "src": "/Uni-Pilot/images/unipilot-logo-primary.png?v=2",
       "sizes": "any",
-      "type": "image/svg+xml",
+      "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/Uni-Pilot/images/unipilot-logo-primary.png",
+      "src": "/Uni-Pilot/images/unipilot-logo-primary.png?v=2",
       "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
