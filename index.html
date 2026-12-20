@@ -444,15 +444,13 @@
   </style>
 <style id="up-preview-footer-style">
 .up-preview-footer{background:var(--dark-green,#063b26);color:#fff;padding:34px 22px 0}
-.up-preview-footer-inner{max-width:1150px;margin:0 auto;min-height:90px;display:flex;align-items:center;justify-content:space-between;gap:28px;padding-bottom:28px}
-.up-preview-footer-brand{display:inline-flex;align-items:center;gap:11px;color:#fff;text-decoration:none;font-size:1.12rem;font-weight:800;letter-spacing:-.03em}
-.up-preview-footer-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:rgba(255,255,255,.11);font-size:21px}
-.up-preview-footer-links{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:12px 30px}
-.up-preview-footer-links a{color:rgba(255,255,255,.78);text-decoration:none;font-size:.88rem;font-weight:650;transition:color .2s ease}
+.up-preview-footer-inner{max-width:1150px;margin:0 auto;min-height:90px;display:flex;align-items:flex-start;justify-content:flex-start;gap:28px;padding-bottom:28px}
+.up-preview-footer-links{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:13px}
+.up-preview-footer-links a{color:rgba(255,255,255,.82);text-decoration:none;font-size:.9rem;font-weight:650;transition:color .2s ease}
 .up-preview-footer-links a:hover,.up-preview-footer-links a:focus-visible{color:var(--yellow,#f5c518)}
-.up-preview-footer-bottom{text-align:center;max-width:1150px;margin:0 auto;padding:18px 10px;border-top:1px solid rgba(255,255,255,.13);color:rgba(255,255,255,.58);font-size:.78rem}
+.up-preview-footer-bottom{text-align:left;max-width:1150px;margin:0 auto;padding:18px 0;border-top:1px solid rgba(255,255,255,.13);color:rgba(255,255,255,.58);font-size:.78rem}
 .up-preview-footer-bottom p{margin:0}
-@media(max-width:640px){.up-preview-footer{padding:28px 18px 0}.up-preview-footer-inner{min-height:0;flex-direction:column;align-items:center;gap:22px;padding-bottom:25px}.up-preview-footer-links{justify-content:center;gap:14px 22px}.up-preview-footer-links a{font-size:.82rem}.up-preview-footer-bottom{padding:16px 8px}}
+@media(max-width:640px){.up-preview-footer{padding:28px 22px 0}.up-preview-footer-inner{min-height:0;gap:0;padding-bottom:25px}.up-preview-footer-links{gap:13px}.up-preview-footer-links a{font-size:.86rem}.up-preview-footer-bottom{padding:16px 0}}
 </style>
 </head>
 
@@ -791,10 +789,6 @@
 
   <footer class="footer up-preview-footer">
   <div class="up-preview-footer-inner">
-    <a href="index.html" class="up-preview-footer-brand" aria-label="Uni Pilot home">
-      <span class="up-preview-footer-icon">🎓</span>
-      <span>Uni Pilot</span>
-    </a>
     <nav class="up-preview-footer-links" aria-label="Footer navigation">
       <a href="about.html">About</a>
       <a href="privacy.html">Privacy Policy</a>
