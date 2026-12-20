@@ -124,7 +124,12 @@
     modal.onclick=e=>{if(e.target===modal)modal.classList.remove("is-open")};
     modal.querySelectorAll("[data-choice]").forEach(b=>b.onclick=()=>{applyTheme(b.dataset.choice);modal.classList.remove("is-open")});
     // Existing homepage theme buttons continue to work alongside this shared control.
-    const saved=(()=>{try{return localStorage.getItem("uniPilotTheme")||"system"}catch(e){return "system"}})();applyTheme(saved);
+    const readSavedTheme=()=>{try{return localStorage.getItem("uniPilotTheme")||"system"}catch(e){return "system"}};
+    applyTheme(readSavedTheme());
+    // Mobile browsers may restore a page from the back-forward cache instead of reloading it.
+    // Re-sync the saved theme on return without reloading, so scroll position and page state survive.
+    window.addEventListener("pageshow",()=>{applyTheme(readSavedTheme());});
+    window.addEventListener("storage",event=>{if(event.key==="uniPilotTheme")applyTheme(readSavedTheme());});
     const mobileTheme=menu.querySelector("#themeMenuTrigger");
     if(!mobileTheme){const b=document.createElement("button");b.type="button";b.textContent="◐ Theme settings";b.addEventListener("click",openTheme);menu.appendChild(b);}
 
