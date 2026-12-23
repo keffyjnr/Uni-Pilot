@@ -31,22 +31,21 @@ return {courseCodes,times,dates};
 }
 function matchSelectedCourses(pages){
 const result={};
-const timePattern=/\\b(?:0?[1-9]|1[0-2])(?::[0-5]\\d)?\\s?(?:a\\.?m\\.?|p\\.?m\\.?)\\b|\\b(?:[01]?\\d|2[0-3]):[0-5]\\d\\b/gi;
-const datePattern=/\\b\\d{1,2}(?:st|nd|rd|th)?\\s+[A-Za-z]{3,9},?\\s+\\d{4}\\b/i;
-const dayPattern=/\\b(?:DAY\\s*\\d+\\s*)?(MONDAY|TUESDAY|WEDNESDAY|THURSDAY|FRIDAY|SATURDAY|SUNDAY)\\b/i;
-const hasCbtVenue=/CBT\\s*CENTRE/i.test(pdfText);
+const timePattern=/\b(?:0?[1-9]|1[0-2])(?::[0-5]\d)?\s?(?:a\.?m\.?|p\.?m\.?)\b|\b(?:[01]?\d|2[0-3]):[0-5]\d\b/gi;
+const datePattern=/\b\d{1,2}(?:st|nd|rd|th)?\s+[A-Za-z]{3,9},?\s+\d{4}\b/i;
+const dayPattern=/\b(?:DAY\s*\d+\s*)?(MONDAY|TUESDAY|WEDNESDAY|THURSDAY|FRIDAY|SATURDAY|SUNDAY)\b/i;
+const hasCbtVenue=/CBT\s*CENTRE/i.test(pdfText);
 selected.forEach(code=>{
-const normalized=code.toUpperCase().replace(/\\s+/g," ").trim();
-const escaped=normalized.replace(/[.*+?^${}()|[\\]\\\\]/g,"\\\\$&");
+const normalized=code.toUpperCase().replace(/\s+/g," ").trim();
 let match=null;
 for(let p=0;p<pages.length&&!match;p++){
 const lines=pages[p];
-const idx=lines.findIndex(line=>new RegExp("(^|[^A-Z0-9])"+escaped+"([^A-Z0-9]|$)","i").test(line));
+const idx=lines.findIndex(line=>line.toUpperCase().includes(normalized));
 if(idx<0)continue;
 const nearby=lines.map((line,i)=>({line,i,d:Math.abs(i-idx)})).filter(x=>x.d<=14);
 const timeCandidates=[];
 nearby.forEach(x=>{
-const found=[...x.line.matchAll(timePattern)].map(m=>m[0].replace(/\\s+/g," ").replace(/\\./g,"").toUpperCase());
+const found=[...x.line.matchAll(timePattern)].map(m=>m[0].replace(/\s+/g," ").replace(/\./g,"").toUpperCase());
 if(found.length)timeCandidates.push({i:x.i,d:x.d,values:found});
 });
 timeCandidates.sort((a,b)=>a.d-b.d);
