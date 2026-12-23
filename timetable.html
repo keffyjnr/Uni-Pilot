@@ -21,7 +21,7 @@ const facultyMap={
 "Faculty of Science":[["Animal and Environmental Biology","aeb.html"],["Biochemistry","biochemistry.html"],["Chemistry","chemistry.html"],["Geology","geology.html"],["Industrial Chemistry","industrial-chemistry.html"],["Industrial Mathematics","industrial-mathematics.html"],["Mathematics","mathematics.html"],["Microbiology","microbiology.html"],["Physics and Electronics","physics-electronics.html"],["Plant Science and Biotechnology","plant-science-biotechnology.html"],["Applied Geophysics","geophysics.html"]],
 "Faculty of Social Sciences":[["Economics","missing:Economics"],["Geography and Planning Science","missing:Geography and Planning Science"],["Mass Communication","missing:Mass Communication"],["Political Science","missing:Political Science"],["Pure and Applied Psychology","pure-and-applied-psychology.html"],["Social Sciences","social-sciences.html"],["Sociology","missing:Sociology"]]
 };
-let kind="class", selected=[], currentPdf=null, currentCourses=[], currentRows=[], pdfText="", pdfLines=[], pdfMatches={}, borrowCourses=[], borrowSelected=[];
+let kind="class", selected=[], currentPdf=null, currentCourses=[], currentRows=[], pdfText="", pdfLines=[], pdfPages=[], pdfMatches={}, borrowCourses=[], borrowSelected=[];
 function analysePdfLines(lines){
 const text=lines.join(" ");
 const courseCodes=[...new Set((text.match(/\b[A-Z]{2,6}\s?-?\s?\d{2,3}[A-Z]?\b/gi)||[]).map(x=>x.toUpperCase().replace(/\s+/g," ").trim()))];
@@ -29,19 +29,43 @@ const times=[...new Set((text.match(/\b(?:0?[1-9]|1[0-2])(?::[0-5]\d)?\s?(?:AM|P
 const dates=[...new Set((text.match(/\b(?:Mon(?:day)?|Tue(?:sday)?|Wed(?:nesday)?|Thu(?:rsday)?|Fri(?:day)?|Sat(?:urday)?|Sun(?:day)?)[, ]+\d{1,2}\s+[A-Za-z]+(?:\s+\d{4})?|\b\d{1,2}[\/.-]\d{1,2}(?:[\/.-]\d{2,4})?\b|\b\d{1,2}\s+[A-Za-z]{3,9}\s+\d{4}\b/gi)||[]))];
 return {courseCodes,times,dates};
 }
-function matchSelectedCourses(lines){
+function matchSelectedCourses(pages){
 const result={};
+const timePattern=/\\b(?:0?[1-9]|1[0-2])(?::[0-5]\\d)?\\s?(?:a\\.?m\\.?|p\\.?m\\.?)\\b|\\b(?:[01]?\\d|2[0-3]):[0-5]\\d\\b/gi;
+const datePattern=/\\b\\d{1,2}(?:st|nd|rd|th)?\\s+[A-Za-z]{3,9},?\\s+\\d{4}\\b/i;
+const dayPattern=/\\b(?:DAY\\s*\\d+\\s*)?(MONDAY|TUESDAY|WEDNESDAY|THURSDAY|FRIDAY|SATURDAY|SUNDAY)\\b/i;
+const hasCbtVenue=/CBT\\s*CENTRE/i.test(pdfText);
 selected.forEach(code=>{
-const normalized=code.toUpperCase().replace(/\s+/g," ").trim();
-const idx=lines.findIndex(line=>line.toUpperCase().replace(/\s+/g," ").includes(normalized));
-if(idx<0)return;
-const context=lines.slice(Math.max(0,idx-1),Math.min(lines.length,idx+3)),joined=context.join(" | ");
-const time=(joined.match(/\b(?:0?[1-9]|1[0-2])(?::[0-5]\d)?\s?(?:AM|PM)\b|\b(?:[01]?\d|2[0-3]):[0-5]\d\b/i)||[])[0]||"";
-const date=(joined.match(/\b(?:Mon(?:day)?|Tue(?:sday)?|Wed(?:nesday)?|Thu(?:rsday)?|Fri(?:day)?|Sat(?:urday)?|Sun(?:day)?)[, ]+\d{1,2}\s+[A-Za-z]+(?:\s+\d{4})?|\b\d{1,2}[\/.-]\d{1,2}(?:[\/.-]\d{2,4})?\b|\b\d{1,2}\s+[A-Za-z]{3,9}\s+\d{4}\b/i)||[])[0]||"";
-const venueLine=context.find(line=>/\b(?:hall|room|lab(?:oratory)?|theatre|theater|auditorium|block|classroom|LT\d*)\b/i.test(line)&&!line.toUpperCase().includes(normalized));
-let venue=venueLine||"";
-if(!venue){const remainder=lines[idx].replace(normalized,"").replace(/\b(?:0?[1-9]|1[0-2])(?::[0-5]\d)?\s?(?:AM|PM)\b|\b(?:[01]?\d|2[0-3]):[0-5]\d\b/gi,"").replace(/\b\d{1,2}[\/.-]\d{1,2}(?:[\/.-]\d{2,4})?\b/gi,"").replace(/[|,;–—-]/g," ").replace(/\s+/g," ").trim();if(remainder.length>2&&remainder.length<70)venue=remainder}
-result[code]={time:time.replace(/\s+/g," ").toUpperCase(),date,venue,source:context};
+const normalized=code.toUpperCase().replace(/\\s+/g," ").trim();
+const escaped=normalized.replace(/[.*+?^${}()|[\\]\\\\]/g,"\\\\$&");
+let match=null;
+for(let p=0;p<pages.length&&!match;p++){
+const lines=pages[p];
+const idx=lines.findIndex(line=>new RegExp("(^|[^A-Z0-9])"+escaped+"([^A-Z0-9]|$)","i").test(line));
+if(idx<0)continue;
+const nearby=lines.map((line,i)=>({line,i,d:Math.abs(i-idx)})).filter(x=>x.d<=14);
+const timeCandidates=[];
+nearby.forEach(x=>{
+const found=[...x.line.matchAll(timePattern)].map(m=>m[0].replace(/\\s+/g," ").replace(/\\./g,"").toUpperCase());
+if(found.length)timeCandidates.push({i:x.i,d:x.d,values:found});
+});
+timeCandidates.sort((a,b)=>a.d-b.d);
+let time="";
+if(timeCandidates.length){
+const t=timeCandidates[0].values;
+time=t.length>=2?t[0]+" – "+t[1]:t[0];
+}
+const dayCandidates=lines.map((line,i)=>({line,i,d:Math.abs(i-idx),day:line.match(dayPattern)?.[1]})).filter(x=>x.day&&x.d<=45).sort((a,b)=>a.d-b.d);
+let date="";
+if(dayCandidates.length){
+const day=dayCandidates[0];
+const dateText=lines.slice(Math.max(0,day.i-1),Math.min(lines.length,day.i+5)).join(" ");
+const found=dateText.match(datePattern);
+date=day.day.charAt(0)+day.day.slice(1).toLowerCase()+(found?", "+found[0]:"");
+}
+match={time,date,venue:hasCbtVenue?"CBT Centre":"",source:lines.slice(Math.max(0,idx-4),Math.min(lines.length,idx+5))};
+}
+if(match)result[code]=match;
 });
 return result;
 }
@@ -108,15 +132,15 @@ win.document.open();win.document.write(doc);win.document.close();
 }
 
 function view(id){const item=read().find(x=>x.id===id);if(!item)return;$("tt-modal-title").textContent=item.name;const rows=item.schedule||[];$("tt-step-view").innerHTML='<p class="tt-muted">'+esc(item.kind==="exam"?"Exam timetable":"Class timetable")+' · '+esc(item.department)+' · '+esc(item.level)+' · '+esc(item.semester)+'</p><div class="tt-table-wrap"><table class="tt-table"><thead><tr><th>Course</th><th>Time</th><th>Venue</th></tr></thead><tbody>'+(rows.length?rows.map(r=>'<tr>'+[r[0],r[1],r[2]].map(v=>'<td>'+esc(v||"—")+'</td>').join("")+'</tr>').join(""):'<tr><td colspan="4">No schedule entries have been added yet.</td></tr>')+'</tbody></table></div><p class="tt-muted">'+(item.pdfName?"Uploaded PDF: "+esc(item.pdfName):"No PDF uploaded")+'</p><div class="tt-card-actions" style="margin-top:15px"><button class="tt-button" id="tt-print">Download / Print PDF</button></div>';$("tt-print").onclick=()=>printTimetable(item);showStep("tt-step-view");$("tt-modal").classList.add("open")}
-$("tt-create").onclick=open;$("tt-close").onclick=close;$("tt-modal").addEventListener("click",e=>{if(e.target===$("tt-modal"))close()});$("tt-empty-create")?.addEventListener("click",open);document.querySelectorAll("[data-kind]").forEach(b=>b.onclick=()=>start(b.dataset.kind));$("tt-faculty").onchange=()=>{fillDepartments($("tt-faculty").value);loadCourses()};$("tt-dept").onchange=departmentChanged;["tt-level","tt-sem"].forEach(id=>$(id).onchange=loadCourses);$("tt-courses").onchange=e=>{const c=e.target.dataset.course;if(!c)return;selected=e.target.checked?[...new Set([...selected,c])]:selected.filter(x=>x!==c)};$("tt-done-courses").onclick=()=>{const codes=[...selected];if(!codes.length){alert("Select at least one course first.");return}pdfLines=[];pdfText="";pdfMatches={};currentPdf=null;$("tt-pdf-upload").value="";$("tt-pdf-upload-status").textContent="No PDF selected.";$("tt-pdf-upload-review").classList.add("tt-hidden");$("tt-pdf-proceed").disabled=true;showStep("tt-step-upload")};$("tt-pdf-skip").onclick=()=>{pdfMatches={};currentPdf=null;buildEditor()};$("tt-pdf-proceed").onclick=()=>{if(!currentPdf){alert("Upload a PDF first, or choose Skip.");return}buildEditor()};$("tt-editor-back").onclick=()=>showStep("tt-step-details");$("tt-editor-save").onclick=saveEditor;$("tt-editor-rows").onclick=e=>{const b=e.target.closest("[data-time]");if(b)openClock(b)};setupClock();$("tt-clock-close").onclick=()=>$("tt-clock-modal").classList.remove("open");$("tt-minute").onchange=()=>{if(chosenHour)$("tt-clock-preview").textContent=chosenHour+":"+$("tt-minute").value+" "+$("tt-period").value};$("tt-period").onchange=()=>$("tt-minute").dispatchEvent(new Event("change"));$("tt-clock-done").onclick=()=>{if(!chosenHour){alert("Choose an hour on the clock first.");return}const value=chosenHour+":"+$("tt-minute").value+" "+$("tt-period").value;activeTimeButton.dataset.time=value;activeTimeButton.textContent=value;$("tt-clock-modal").classList.remove("open")};$("tt-pdf-upload").onchange=async e=>{
+$("tt-create").onclick=open;$("tt-close").onclick=close;$("tt-modal").addEventListener("click",e=>{if(e.target===$("tt-modal"))close()});$("tt-empty-create")?.addEventListener("click",open);document.querySelectorAll("[data-kind]").forEach(b=>b.onclick=()=>start(b.dataset.kind));$("tt-faculty").onchange=()=>{fillDepartments($("tt-faculty").value);loadCourses()};$("tt-dept").onchange=departmentChanged;["tt-level","tt-sem"].forEach(id=>$(id).onchange=loadCourses);$("tt-courses").onchange=e=>{const c=e.target.dataset.course;if(!c)return;selected=e.target.checked?[...new Set([...selected,c])]:selected.filter(x=>x!==c)};$("tt-done-courses").onclick=()=>{const codes=[...selected];if(!codes.length){alert("Select at least one course first.");return}pdfLines=[];pdfPages=[];pdfText="";pdfMatches={};currentPdf=null;$("tt-pdf-upload").value="";$("tt-pdf-upload-status").textContent="No PDF selected.";$("tt-pdf-upload-review").classList.add("tt-hidden");$("tt-pdf-proceed").disabled=true;showStep("tt-step-upload")};$("tt-pdf-skip").onclick=()=>{pdfMatches={};currentPdf=null;buildEditor()};$("tt-pdf-proceed").onclick=()=>{if(!currentPdf){alert("Upload a PDF first, or choose Skip.");return}buildEditor()};$("tt-editor-back").onclick=()=>showStep("tt-step-details");$("tt-editor-save").onclick=saveEditor;$("tt-editor-rows").onclick=e=>{const b=e.target.closest("[data-time]");if(b)openClock(b)};setupClock();$("tt-clock-close").onclick=()=>$("tt-clock-modal").classList.remove("open");$("tt-minute").onchange=()=>{if(chosenHour)$("tt-clock-preview").textContent=chosenHour+":"+$("tt-minute").value+" "+$("tt-period").value};$("tt-period").onchange=()=>$("tt-minute").dispatchEvent(new Event("change"));$("tt-clock-done").onclick=()=>{if(!chosenHour){alert("Choose an hour on the clock first.");return}const value=chosenHour+":"+$("tt-minute").value+" "+$("tt-period").value;activeTimeButton.dataset.time=value;activeTimeButton.textContent=value;$("tt-clock-modal").classList.remove("open")};$("tt-pdf-upload").onchange=async e=>{
 const file=e.target.files[0];currentPdf=file?.name||null;pdfText="";pdfLines=[];pdfMatches={};$("tt-pdf-proceed").disabled=true;$("tt-pdf-upload-review").classList.add("tt-hidden");
 if(!file){$("tt-pdf-upload-status").textContent="No PDF selected.";return}
 $("tt-pdf-upload-status").textContent="Reading PDF…";
 try{
 if(!window.pdfjsLib)throw Error("PDF reader is still loading. Try again shortly.");
-const buffer=await file.arrayBuffer(),pdf=await pdfjsLib.getDocument({data:buffer}).promise;let allItems=[];
-for(let i=1;i<=pdf.numPages;i++){const page=await pdf.getPage(i),content=await page.getTextContent();allItems.push(...content.items)}
-pdfLines=groupPdfText(allItems);pdfText=pdfLines.join("\n");
+const buffer=await file.arrayBuffer(),pdf=await pdfjsLib.getDocument({data:buffer}).promise;pdfPages=[];
+for(let i=1;i<=pdf.numPages;i++){const page=await pdf.getPage(i),content=await page.getTextContent();pdfPages.push(groupPdfText(content.items))}
+pdfLines=pdfPages.flat();pdfText=pdfLines.join("\n");
 if(!pdfLines.length)throw Error("No selectable text found. This PDF may be scanned and require OCR.");
 showPdfAnalysis(pdf.numPages);$("tt-pdf-upload-status").textContent="Read "+pdf.numPages+" page(s). Checking your "+selected.length+" selected courses.";
 $("tt-pdf-proceed").disabled=false;
